@@ -111,13 +111,29 @@ def instagram_comments(ig, tok):
 def facebook_comments(page, tok):
     reels = _get(f"{G}/{page}/video_reels", {"fields": "id", "limit": RECENT_POSTS,
                                              "access_token": tok}).get("data", [])
-    out = []
+    # ONE REEL MUST NOT HIDE THE OTHERS (6 Dec 2026, probe run 47599794570). Asking for `from` on one
+    # 3 Dec reel answered "(#100) Object does not exist" and that one error threw away every Facebook
+    # comment; on another reel 2 comments existed but only 1 came back WITH `from` (Meta leaves out
+    # some commenters' names). Each reel is read on its own, and the plain read (no `from`) fills in
+    # what the named read left out. A comment without a name is still a viewer: the private reply
+    # goes by comment id, never by name.
+    out, errs = [], []
     for v in reels:
-        cs = _get(f"{G}/{v['id']}/comments", {"fields": "id,message,created_time,from",
-                                              "limit": 50, "filter": "stream",
-                                              "access_token": tok}).get("data", [])
-        out += [(c["id"], c.get("message", ""), c["created_time"], v["id"],
-                 (c.get("from") or {}).get("id", ""), set()) for c in cs]
+        got = {}
+        for fields in ("id,message,created_time,from", "id,message,created_time"):
+            try:
+                cs = _get(f"{G}/{v['id']}/comments", {"fields": fields, "limit": 50, "filter": "stream",
+                                                      "access_token": tok}).get("data", [])
+            except Exception as e:
+                errs.append(e)
+                continue
+            for c in cs:
+                if c["id"] not in got:
+                    got[c["id"]] = (c["id"], c.get("message", ""), c["created_time"], v["id"],
+                                    (c.get("from") or {}).get("id", ""), set())
+        out += list(got.values())
+    if errs and not out and len(errs) >= 2 * len(reels):
+        raise errs[0]                    # nothing readable at all: the key, not one reel
     return out
 
 
@@ -210,10 +226,15 @@ def run(dry=False):
                 # replied to the comment"). It tells the viewer to check their messages -
                 # a DM from a page they don't follow lands in Requests - and other viewers
                 # see that commenting works. Never fatal: the DM is what matters.
-                if platform == "instagram" and os.environ.get("DM_PUBLIC_REPLY", "on") != "off":
+                # FACEBOOK TOO (6 Dec 2026, Kamay: "should it comment back to who ever comments a key
+                # word?"). On Facebook the answer is a comment under theirs (/{id}/comments), and the DM
+                # lands in Messenger's Message requests, so the reply says where to look.
+                if os.environ.get("DM_PUBLIC_REPLY", "on") != "off":
+                    fb = platform == "facebook"
                     try:
-                        r = requests.post(f"{G}/{cid}/replies", timeout=T, params={
-                            "message": os.environ.get("DM_PUBLIC_TEXT") or "Just sent it to you - check your messages \U0001F4E9",
+                        r = requests.post(f"{G}/{cid}/{'comments' if fb else 'replies'}", timeout=T, params={
+                            "message": (os.environ.get("DM_PUBLIC_TEXT_FB") or "Just sent it to you - check your Messenger (Message requests) \U0001F4E9")
+                            if fb else (os.environ.get("DM_PUBLIC_TEXT") or "Just sent it to you - check your messages \U0001F4E9"),
                             "access_token": tok})
                         rec["public_reply"] = "ok" if r.ok and "id" in (r.json() or {}) else (r.json() or {}).get("error", {}).get("message", "")[:120]
                     except Exception as e:
