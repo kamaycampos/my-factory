@@ -3,14 +3,14 @@
   {
    "name": "kt",
    "repo": "kamaycampos/kt-machine",
-   "sha": "edf2cb8d8c82650f169060998b15ed61bb2a1ff2",
-   "since": "2026-12-26"
+   "sha": "cb0ed5fe6822c878b26fb251a2174300a3a9b32c",
+   "since": "2026-12-27"
   },
   {
    "name": "wb",
    "repo": "kamaycampos/wb-factory",
-   "sha": "fda5d838efb95b3b6628b2c2ac19e0b428ecdff5",
-   "since": "2026-12-26"
+   "sha": "991a7cf406fad4867397a0d0516351f7383cf0cd",
+   "since": "2026-12-27"
   }
  ],
  "allow": [
@@ -26,7 +26,18 @@
   "75605d3",
   "a54a9a4"
  ],
- "pending": [],
+ "pending": [
+  {
+   "repo": "kt",
+   "sha": "f8041c2ef5",
+   "subject": "post: Instagram retry waits up to 8 min and tries up to 3 times (KT_HOW14/02 timed out at 3 min twice)",
+   "files": [
+    "engine/poster.py",
+    "run_once.py"
+   ],
+   "why": "error: patch failed: engine/poster.py:1141"
+  }
+ ],
  "whole": [
   "factory/gh_planner.py",
   "factory/hook_spoken.py",
@@ -41,6 +52,8 @@
   "factory/pipeline/kt_batch_build.py",
   "tiktok_stats.py"
  ],
- "last_run": "2026-12-29T23:41Z",
- "last_applied": []
+ "last_run": "2026-12-30T22:07Z",
+ "last_applied": [
+  "kt 6f25d61fc4 queue: a plan pulled mid-build never stops the other clips"
+ ]
 }
