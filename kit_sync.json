@@ -3,13 +3,13 @@
   {
    "name": "kt",
    "repo": "kamaycampos/kt-machine",
-   "sha": "66f4b03148ae712260ee2c8937e018f5b82b4a92",
+   "sha": "5a69be2fe67cff03f938b99481ec18746f5ae0bc",
    "since": "2026-12-28"
   },
   {
    "name": "wb",
    "repo": "kamaycampos/wb-factory",
-   "sha": "f957fde6f28cea5af1b9361d55b5fda4fd3c41e4",
+   "sha": "9f0939049c8029ed66887c1acc71f02a86ed0f66",
    "since": "2026-12-28"
   }
  ],
@@ -36,19 +36,9 @@
     "run_once.py"
    ],
    "why": "error: patch failed: engine/poster.py:1141"
-  },
-  {
-   "repo": "kt",
-   "sha": "whole",
-   "subject": "factory/gh_planner.py: the kit's own change no longer fits",
-   "files": [
-    "factory/gh_planner.py"
-   ],
-   "why": "error: patch failed: factory/gh_planner.py:536\nerror: factory/gh_planner.py: patch does not apply"
   }
  ],
  "whole": [
-  "factory/gh_planner.py",
   "factory/hook_spoken.py",
   "factory/hot_topics.py",
   "factory/kt_lane.py",
@@ -59,8 +49,9 @@
   "factory/rumble_stock.py",
   "factory/pipeline/kt_payoff.py",
   "factory/pipeline/kt_batch_build.py",
-  "tiktok_stats.py"
+  "tiktok_stats.py",
+  "factory/pipeline/kt_sync_check.py"
  ],
- "last_run": "2026-12-31T04:06Z",
+ "last_run": "2026-12-31T04:35Z",
  "last_applied": []
 }
