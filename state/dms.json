@@ -1,5 +1,40 @@
 {
  "sent": {},
  "seen": {},
- "errors": []
+ "errors": [],
+ "health": {
+  "at": "2026-12-31T04:08:17+00:00",
+  "on": "",
+  "status": "red",
+  "checks": [
+   {
+    "id": "switch",
+    "ok": false,
+    "what": "DMs are switched off",
+    "who": "claude",
+    "fix": "gh variable set DM_AUTO -b on"
+   },
+   {
+    "id": "link",
+    "ok": true,
+    "what": "Their link is stored",
+    "who": "",
+    "fix": ""
+   },
+   {
+    "id": "words",
+    "ok": true,
+    "what": "The bot listens for the words the captions ask for",
+    "who": "",
+    "fix": ""
+   },
+   {
+    "id": "keys",
+    "ok": false,
+    "what": "Instagram + Facebook are not connected (FB_PAGE_ID, FB_ACCESS_TOKEN, IG_USER_ID)",
+    "who": "claude",
+    "fix": "Make a new key: SETUP_META.md step 5, tick EVERY permission in the list, tick BOTH the Page and the Instagram, then `python3 meta_key.py <APP_ID>`."
+   }
+  ]
+ }
 }
