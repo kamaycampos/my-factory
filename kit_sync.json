@@ -3,14 +3,14 @@
   {
    "name": "kt",
    "repo": "kamaycampos/kt-machine",
-   "sha": "cb0ed5fe6822c878b26fb251a2174300a3a9b32c",
-   "since": "2026-12-27"
+   "sha": "66f4b03148ae712260ee2c8937e018f5b82b4a92",
+   "since": "2026-12-28"
   },
   {
    "name": "wb",
    "repo": "kamaycampos/wb-factory",
-   "sha": "991a7cf406fad4867397a0d0516351f7383cf0cd",
-   "since": "2026-12-27"
+   "sha": "f957fde6f28cea5af1b9361d55b5fda4fd3c41e4",
+   "since": "2026-12-28"
   }
  ],
  "allow": [
@@ -36,6 +36,15 @@
     "run_once.py"
    ],
    "why": "error: patch failed: engine/poster.py:1141"
+  },
+  {
+   "repo": "kt",
+   "sha": "whole",
+   "subject": "factory/gh_planner.py: the kit's own change no longer fits",
+   "files": [
+    "factory/gh_planner.py"
+   ],
+   "why": "error: patch failed: factory/gh_planner.py:536\nerror: factory/gh_planner.py: patch does not apply"
   }
  ],
  "whole": [
@@ -52,8 +61,6 @@
   "factory/pipeline/kt_batch_build.py",
   "tiktok_stats.py"
  ],
- "last_run": "2026-12-30T22:07Z",
- "last_applied": [
-  "kt 6f25d61fc4 queue: a plan pulled mid-build never stops the other clips"
- ]
+ "last_run": "2026-12-31T04:06Z",
+ "last_applied": []
 }
